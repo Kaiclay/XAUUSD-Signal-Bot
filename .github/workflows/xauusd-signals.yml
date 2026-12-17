@@ -1,0 +1,46 @@
+name: XAUUSD H1 Donchian Telegram Signals
+
+on:
+  schedule:
+    # Runs every weekday hour 06:01-21:01 UTC (covers 07:00-21:00 Europe/London in both GMT and BST)
+    - cron: '1 6-21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xauusd-signals
+  cancel-in-progress: false
+
+jobs:
+  check-signals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run XAUUSD H1 Donchian signal check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python -m src.live.donchian_runner --cloud --once --mode challenge
+
+      - name: Persist signal state
+        run: |
+          git config user.name "xauusd-signal-bot"
+          git config user.email "xauusd-signal-bot@users.noreply.github.com"
+          git add -f logs/cloud_donchian_state.json
+          if [ -f logs/paper_trades.csv ]; then git add -f logs/paper_trades.csv; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update signal state [skip ci]"
+            git push
+          fi
