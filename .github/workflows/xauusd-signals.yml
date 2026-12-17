@@ -32,6 +32,7 @@ jobs:
       - name: Run XAUUSD H1 Donchian signal check
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: "1532032421"
         run: python -m src.live.donchian_runner --cloud --once --mode challenge
 
       - name: Persist signal state

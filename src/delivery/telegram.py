@@ -32,6 +32,10 @@ def format_alert(sig: dict, decision, day_pnl_pct: float, cap_pct: float = 2.0) 
 
 def send(text: str, dry_run: bool | None = None) -> dict:
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not chat:
+        chat_path = ROOT / "config" / "telegram_chat_id.txt"
+        if chat_path.exists():
+            chat = chat_path.read_text().strip()
     if dry_run is None:
         dry_run = not (token and chat)
     log = ROOT / "logs" / "alerts.log"
