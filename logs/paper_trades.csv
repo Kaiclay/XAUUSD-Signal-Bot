@@ -1,0 +1,2 @@
+mode,direction,entry_time_utc,entry,initial_sl,lots,risk_pct,exit_time_utc,exit,exit_reason,r,pnl_usd,pnl_pct,paper_balance
+challenge,SELL,2026-12-18T10:00:00+00:00,3653.35,3666.64,1.09,1.5,2026-12-18T21:00:00+00:00,3658.15,friday_close,-0.361,-523.2,-0.537,96879.7
